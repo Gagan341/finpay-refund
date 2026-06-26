@@ -5,33 +5,47 @@ A runnable full-stack implementation of the FinPay Admin Refund assessment.
 
 ---
 
-## Quick start
+## Quick start from any IDE terminal
 
 You need Python 3.11+ and Node 18+.
 
-### 1. Backend (terminal 1)
-```bash
-cd backend
-python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+### 1. One-time setup
+```bat
+scripts\setup.cmd
+```
+
+### 2. Backend (terminal 1)
+```bat
+scripts\run-backend.cmd
 ```
 The database (`finpay.db`) and demo data are created automatically on first run.
 API docs: http://localhost:8000/docs
 
-### 2. Frontend (terminal 2)
-```bash
-cd frontend
-npm install
-npm run dev
+### 3. Frontend (terminal 2)
+```bat
+scripts\run-frontend.cmd
 ```
 Open http://localhost:5173
 
-### 3. Run the tests
-```bash
-cd backend
-pytest -q          # 17 passed
+### 4. Run the tests
+```bat
+scripts\test-backend.cmd
 ```
+
+### 5. Push new changes
+```powershell
+git status
+git add .
+git commit -m "Describe your change"
+git push
+```
+
+Shortcut:
+```bat
+scripts\push-changes.cmd -Message "Describe your change"
+```
+
+See `docs/TERMINAL_WORKFLOW.md` for the full clone/run/push workflow.
 
 ---
 
