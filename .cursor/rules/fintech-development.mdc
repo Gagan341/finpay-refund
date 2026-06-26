@@ -1,0 +1,41 @@
+---
+description: Always-on guardrails for the FinPay fintech refund codebase
+globs:
+  - "backend/**"
+  - "frontend/**"
+alwaysApply: true
+---
+
+# Fintech development rules
+
+You are editing code that moves real money. Follow these rules on every change.
+
+## Correctness
+- The **backend is authoritative**. Frontend checks are UX only.
+- **Never use floats for money.** This codebase uses integer rupees.
+- Do **not invent business rules**. The contract is the assessment rules table.
+  If a rule is ambiguous, stop and ask rather than guessing.
+- Refund invariant: `sum(counted refunds) <= original amount`, enforced inside a
+  per-transaction lock with the total recomputed under the lock.
+
+## Idempotency
+- Same `Idempotency-Key` + same payload -> return the original response.
+- Same `Idempotency-Key` + different payload -> `409 IDEMPOTENCY_CONFLICT`.
+
+## Authorization
+- Check authentication, then `refund:create` permission, then merchant scope.
+- Admins must never see or act on transactions outside their merchant scope.
+
+## Auditing & ledger
+- Every refund attempt (allowed or rejected) writes an audit row.
+- A successful refund writes a ledger reversal entry.
+
+## Safety
+- No new dependencies, services, queues, or caches without justification.
+- Make the smallest change that satisfies the requirement.
+- Never put secrets, tokens, or customer PII in code or commit messages.
+- Mask PII (customer identifiers) at the API boundary.
+
+## Before finishing
+Run `cd backend && pytest -q` and review the diff. Do not accept changes that
+weaken an existing money or authorization test.

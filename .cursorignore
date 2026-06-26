@@ -1,0 +1,23 @@
+# Keep AI out of anything sensitive or generated.
+.env
+.env.*
+*.env
+**/secrets/**
+*.pem
+*.key
+# Local databases and data dumps
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+# Dependencies / build output
+node_modules/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+*.pyc
+# Lockfiles (let humans manage dependency changes)
+package-lock.json
+yarn.lock
+poetry.lock
